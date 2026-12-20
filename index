@@ -1,1 +1,32 @@
-je
+from pathlib import Path
+import zipfile
+
+p = Path("/mnt/data/index.html")
+html = p.read_text(encoding="utf-8")
+html = html.replace("<title>Broken Brakes 3D</title>", "<title>Broken Brakes 2</title>")
+html = html.replace("<h1>BROKEN BRAKES 3D</h1>", "<h1>BROKEN BRAKES 2</h1>")
+html = html.replace("BROKEN BRAKES 3D", "BROKEN BRAKES 2")
+p.write_text(html, encoding="utf-8")
+
+readme = """BROKEN BRAKES 2 — ФАЙЛИ ДЛЯ ПУБЛІКАЦІЇ
+
+1. Створи новий репозиторій GitHub з назвою Broken-Brakes-2.
+2. Завантаж у корінь репозиторію файл index.html з цього архіву.
+3. Відкрий Settings → Pages.
+4. Увімкни Deploy from a branch, вибери main та /(root), натисни Save.
+5. Після публікації гра буде доступна за адресою:
+   https://matviy0227-star.github.io/Broken-Brakes-2/
+
+ВАЖЛИВО:
+- Це окрема друга частина; старий репозиторій не змінюється.
+- Для 3D-сцени потрібен інтернет, бо Three.js завантажується з CDN.
+- Магазин, гараж, монети та рекорди зберігаються локально в браузері цього пристрою.
+- Онлайн-магазину, спільного онлайн-лідерборду та серверного збереження тут немає.
+"""
+Path("/mnt/data/README_Broken_Brakes_2.txt").write_text(readme, encoding="utf-8")
+
+zip_path = Path("/mnt/data/Broken_Brakes_2_Publish.zip")
+with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
+    z.write(p, "index.html")
+    z.write("/mnt/data/README_Broken_Brakes_2.txt", "README.txt")
+print("Готово: створено пакет для публікації Broken Brakes 2.")
